@@ -21,6 +21,12 @@
       rel="stylesheet"
     />
 
+    <!-- Swiper CSS -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"
+    />
+
     <!-- Styles -->
     <link rel="stylesheet" href="styles.css" />
   </head>
@@ -197,11 +203,64 @@
         <div class="basket-price-box">
           <div class="price-label" data-translate="basket.total">الإجمالي:</div>
           <div class="price-amount">
-            700 <span data-translate="basket.currency">جنيه</span>
+            <span data-value="700">700</span> <span data-translate="basket.currency">جنيه</span>
           </div>
         </div>
       </div>
     </section>
+
+    <!-- V.I.P Gallery -->
+    <section class="vip-gallery" id="gallery">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title" data-translate="gallery.title">
+            شركاء الخير
+          </h2>
+          <div class="title-divider"></div>
+          <p class="section-subtitle" data-translate="gallery.subtitle">
+            أبطال التجهيز والتعبئة
+          </p>
+        </div>
+
+        <!-- Swiper Container -->
+        <div class="swiper vip-gallery-slider">
+          <div class="swiper-wrapper">
+            <!-- Images -->
+            <div class="swiper-slide">
+               <img src="images/WhatsApp Image 2026-01-29 at 1.17.47 PM.jpeg" alt="Partner 1" loading="lazy">
+            </div>
+            <div class="swiper-slide">
+               <img src="images/WhatsApp Image 2026-01-29 at 1.17.47 PM (1).jpeg" alt="Partner 2" loading="lazy">
+            </div>
+            <div class="swiper-slide">
+               <img src="images/WhatsApp Image 2026-01-29 at 1.17.47 PM (2).jpeg" alt="Partner 3" loading="lazy">
+            </div>
+            <div class="swiper-slide">
+               <img src="images/WhatsApp Image 2026-01-29 at 1.17.47 PM (3).jpeg" alt="Partner 4" loading="lazy">
+            </div>
+            <div class="swiper-slide">
+               <img src="images/WhatsApp Image 2026-01-29 at 1.17.47 PM (4).jpeg" alt="Partner 5" loading="lazy">
+            </div>
+            <div class="swiper-slide">
+               <img src="images/WhatsApp Image 2026-01-29 at 1.17.47 PM (5).jpeg" alt="Partner 6" loading="lazy">
+            </div>
+            <div class="swiper-slide">
+               <img src="images/WhatsApp Image 2026-01-29 at 1.17.47 PM (6).jpeg" alt="Partner 7" loading="lazy">
+            </div>
+            <div class="swiper-slide">
+               <img src="images/WhatsApp Image 2026-01-29 at 1.17.47 PM (7).jpeg" alt="Partner 8" loading="lazy">
+            </div>
+          </div>
+          
+          <!-- Add Pagination -->
+          <div class="swiper-pagination"></div>
+
+          <!-- Add Navigation -->
+          <div class="swiper-button-prev"></div>
+          <div class="swiper-button-next"></div>
+        </div>
+      </div>
+
 
     <!-- Campaign Goal -->
     <section class="campaign-goal" id="goal">
@@ -211,7 +270,7 @@
             بِسْمِ اللَّهِ نَبْدَأ
           </h2>
           <div class="goal-amount">
-            <span class="goal-number">200,000</span>
+            <span class="goal-number" data-value="200000" data-format-thousands>200,000</span>
             <span class="goal-currency" data-translate="goal.currency"
               >جنيه</span
             >
@@ -227,7 +286,7 @@
                 شنطة الخير
               </h3>
               <div class="package-price">
-                700 <span data-translate="goal.currency">ج</span>
+                <span data-value="700">700</span> <span data-translate="goal.currency">ج</span>
               </div>
             </div>
             <div class="package-card">
@@ -236,7 +295,7 @@
                 ظرف نقدية
               </h3>
               <div class="package-price">
-                300 <span data-translate="goal.currency">ج</span>
+                <span data-value="300">300</span> <span data-translate="goal.currency">ج</span>
               </div>
             </div>
           </div>
@@ -306,9 +365,11 @@
               مجموعة WhatsApp
             </h3>
             <a
-              href="#"
+              href="https://chat.whatsapp.com/EL2re4wvw616uqMvYsqxZf"
               id="whatsappLink"
               class="btn btn-secondary"
+              target="_blank"
+              rel="noopener noreferrer"
               data-translate="donate.whatsapp.button"
             >
               انضم للمجموعة
@@ -319,9 +380,6 @@
             >
               تابع آخر الأخبار وشارك التوابيع
             </p>
-            <small class="method-note" data-translate="donate.whatsapp.note"
-              >سيتم إضافة رابط المجموعة قريباً</small
-            >
           </div>
         </div>
 
@@ -349,22 +407,29 @@
 
         <div class="impact-stats">
           <div class="stat-card">
-            <div class="stat-icon">👨‍👩‍👧‍👦</div>
-            <div class="stat-number">200+</div>
-            <div class="stat-label" data-translate="impact.families">
-              أسرة مستفيدة
+            <div class="stat-icon">📦</div>
+            <div class="stat-number" data-value="2023">2023</div>
+            <div class="stat-label" data-translate="impact.year2023">
+              ١٠٠ شنطة + ١٠٠ ظرف
             </div>
           </div>
           <div class="stat-card">
             <div class="stat-icon">📦</div>
-            <div class="stat-number">285</div>
-            <div class="stat-label" data-translate="impact.baskets">
-              سلة موزعة
+            <div class="stat-number" data-value="2024">2024</div>
+            <div class="stat-label" data-translate="impact.year2024">
+              ١٢٠ شنطة + ١٢٠ ظرف
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">📦</div>
+            <div class="stat-number" data-value="2025">2025</div>
+            <div class="stat-label" data-translate="impact.year2025">
+              ١٦٠ شنطة + ١٦٠ ظرف
             </div>
           </div>
           <div class="stat-card">
             <div class="stat-icon">❤️</div>
-            <div class="stat-number">∞</div>
+            <div class="stat-number" data-value="∞">∞</div>
             <div class="stat-label" data-translate="impact.love">محبة وخير</div>
           </div>
         </div>
@@ -402,7 +467,17 @@
                 <a
                   href="https://ipn.eg/S/abomassa4/instapay/3LUFe6"
                   target="_blank"
+                  rel="noopener noreferrer"
                   >InstaPay</a
+                >
+              </li>
+              <li>
+                💬
+                <a
+                  href="https://chat.whatsapp.com/EL2re4wvw616uqMvYsqxZf"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >مجموعة WhatsApp</a
                 >
               </li>
             </ul>
@@ -434,6 +509,8 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 
     <!-- Custom Script -->
+    <!-- Swiper JS -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
     <script src="script.js"></script>
   </body>
 </html>

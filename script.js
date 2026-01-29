@@ -7,7 +7,7 @@ const translations = {
     hero: {
       title: "محتويات شنطة الخير",
       subtitle: "الجودة في الأساس - (مما تحبون)",
-      campaign: "حملة الخير: 200 ألف جنيه",
+      campaign: "حملة الخير: ٢٠٠ ألف جنيه",
       cta: "ساهم معنا الآن",
       learn: "اعرف المزيد",
       scroll: "مرر للأسفل",
@@ -16,39 +16,39 @@ const translations = {
       title: "عن المبادرة",
       lead: 'مبادرة "محتويات شنطة الخير" هي حملة خيرية لتوزيع سلال غذائية على الأسر المحتاجة في شهر رمضان المبارك.',
       description:
-        "نسعى لجمع 200 ألف جنيه لتوفير سلال غذائية عالية الجودة تحتوي على كل ما تحتاجه الأسرة خلال الشهر الكريم. كل سلة مُعدة بعناية لتشمل منتجات عالية الجودة من أفضل العلامات التجارية.",
+        "نسعى لجمع ٢٠٠ ألف جنيه لتوفير سلال غذائية عالية الجودة تحتوي على كل ما تحتاجه الأسرة خلال الشهر الكريم. كل سلة مُعدة بعناية لتشمل منتجات عالية الجودة من أفضل العلامات التجارية.",
       quote: '"مما تحبون - الجودة في الأساس"',
     },
     basket: {
       title: "محتويات السلة",
-      subtitle: "شنطة الخير - 700 جنيه",
+      subtitle: "شنطة الخير - ٧٠٠ جنيه",
       rice: {
         title: "الأرز والمكرونة",
-        item1: "2 كيلو أرز بلدي فاخر",
-        item2: "2 كيلو مكرونة المطبخ (شركة الضحى)",
+        item1: "٢ كيلو أرز بلدي فاخر",
+        item2: "٢ كيلو مكرونة المطبخ (شركة الضحى)",
       },
       legumes: {
         title: "البقوليات (بلدي)",
-        item1: "1 كيلو عدس أصفر بلدي",
+        item1: "١ كيلو عدس أصفر بلدي",
         item2: "½ كيلو عدس بجبة بلدي",
         item3: "½ كيلو فاصوليا بلدي",
         item4: "½ كيلو لوبيا بلدي",
       },
       oils: {
         title: "الزيوت والدهون",
-        item1: "1 لتر زيت ست البيت",
+        item1: "١ لتر زيت ست البيت",
         item2: "علبة سمنة قوت القلوب",
       },
       essentials: {
         title: "أساسيات المطبخ",
-        item1: "1 كيلو سكر النجار",
+        item1: "١ كيلو سكر النجار",
         item2: "برطمان صلصة العين مسبكة",
         item3: "كيس ملح",
         item4: "برطمان مربى ست البيت",
       },
       ramadan: {
         title: "ياميش رمضان",
-        item1: "1 كيلو بلح أسواني",
+        item1: "١ كيلو بلح أسواني",
         item2: "¼ كيلو زبيب مصري وسط",
         item3: "¼ كيلو جوز هند فاخر",
         item4: "¼ كيلو شاي",
@@ -56,9 +56,13 @@ const translations = {
       total: "الإجمالي:",
       currency: "جنيه",
     },
+    gallery: {
+      title: "شركاء الخير",
+      subtitle: "أبطال التجهيز والتعبئة",
+    },
     goal: {
       title: "بِسْمِ اللَّهِ نَبْدَأ",
-      description: "هدفنا جمع 200 ألف جنيه لتوفير سلال غذائية للأسر المحتاجة",
+      description: "هدفنا جمع ٢٠٠ ألف جنيه لتوفير سلال غذائية للأسر المحتاجة",
       currency: "جنيه",
       package1: {
         name: "شنطة الخير",
@@ -66,7 +70,7 @@ const translations = {
       package2: {
         name: "ظرف نقدية",
       },
-      share: "سهم دبل (1000 ج)",
+      share: "سهم دبل (١٠٠٠ ج)",
     },
     donate: {
       title: "طرق التبرع",
@@ -84,7 +88,6 @@ const translations = {
         title: "مجموعة WhatsApp",
         button: "انضم للمجموعة",
         description: "تابع آخر الأخبار وشارك التوابيع",
-        note: "سيتم إضافة رابط المجموعة قريباً",
       },
       cta: {
         quote: '"يلا بينا نشارك الثواب!"',
@@ -93,8 +96,9 @@ const translations = {
     },
     impact: {
       title: "أثرنا المستمر",
-      families: "أسرة مستفيدة",
-      baskets: "سلة موزعة",
+      year2023: "١٠٠ شنطة + ١٠٠ ظرف",
+      year2024: "١٢٠ شنطة + ١٢٠ ظرف",
+      year2025: "١٦٠ شنطة + ١٦٠ ظرف",
       love: "محبة وخير",
       testimonial:
         '"الجودة في الأساس - مما تحبون. نحن نؤمن بأن العطاء يجب أن يكون بأفضل جودة ممكنة لإدخال السرور الحقيقي على قلوب المحتاجين."',
@@ -175,6 +179,10 @@ const translations = {
       },
       share: "Double Share (1000 EGP)",
     },
+    gallery: {
+      title: "Partners in Goodness",
+      subtitle: "Preparation & Packing Heroes",
+    },
     donate: {
       title: "Donation Methods",
       subtitle: "Share the Reward with Us",
@@ -191,7 +199,6 @@ const translations = {
         title: "WhatsApp Group",
         button: "Join the Group",
         description: "Follow the latest news and share updates",
-        note: "Group link will be added soon",
       },
       cta: {
         quote: '"Let\'s Share the Reward!"',
@@ -200,8 +207,9 @@ const translations = {
     },
     impact: {
       title: "Our Ongoing Impact",
-      families: "Families Benefited",
-      baskets: "Baskets Distributed",
+      year2023: "100 bags + 100 envelopes",
+      year2024: "120 bags + 120 envelopes",
+      year2025: "160 bags + 160 envelopes",
       love: "Love & Goodness",
       testimonial:
         '"Quality First - With Us, We Love. We believe that giving should be of the best quality possible to bring true joy to the hearts of those in need."',
@@ -218,6 +226,52 @@ const translations = {
     },
   },
 };
+
+// ============================================
+// NUMERAL LOCALIZATION (Eastern / Western Arabic)
+// ============================================
+
+const ARABIC_DIGITS = "٠١٢٣٤٥٦٧٨٩";
+const WESTERN_DIGITS = "0123456789";
+
+/** Convert a number or numeric string to Eastern Arabic numerals when lang is ar */
+function toLocalizedDigits(value, useArabic) {
+  const str = String(value).replace(/,/g, "");
+  if (!useArabic) return str.replace(/[٠-٩]/g, (d) => WESTERN_DIGITS[ARABIC_DIGITS.indexOf(d)]);
+  return str.replace(/[0-9]/g, (d) => ARABIC_DIGITS[parseInt(d, 10)]);
+}
+
+/** Format number with thousands separator (٬ for Arabic, , for English) */
+function formatNumber(num, useArabic) {
+  const str = String(num).replace(/[٠-٩]/g, (d) => WESTERN_DIGITS[ARABIC_DIGITS.indexOf(d)]).replace(/[^0-9]/g, "");
+  const n = parseInt(str, 10);
+  if (Number.isNaN(n)) return String(num);
+  const s = n.toString();
+  const sep = useArabic ? "٬" : ",";
+  if (s.length <= 3) return toLocalizedDigits(s, useArabic);
+  const parts = [];
+  for (let i = s.length - 3; i > -3; i -= 3) parts.unshift(s.slice(Math.max(0, i), i + 3));
+  return parts.map((p) => toLocalizedDigits(p, useArabic)).join(sep);
+}
+
+/** Apply Eastern or Western numerals to all elements with data-value */
+function applyNumeralSystem() {
+  const useArabic = currentLang === "ar";
+
+  document.querySelectorAll("[data-value]").forEach((el) => {
+    const raw = el.getAttribute("data-value");
+    if (raw === null) return;
+    if (raw === "∞") {
+      el.textContent = "∞";
+      return;
+    }
+    const num = parseInt(String(raw).replace(/,/g, ""), 10);
+    if (Number.isNaN(num)) return;
+    el.textContent = el.hasAttribute("data-format-thousands")
+      ? formatNumber(num, useArabic)
+      : toLocalizedDigits(String(raw).replace(/,/g, ""), useArabic);
+  });
+}
 
 // ============================================
 // LANGUAGE SWITCHER
@@ -247,6 +301,9 @@ function setLanguage(lang) {
       element.innerHTML = translation;
     }
   });
+
+  // Apply Eastern Arabic numerals when language is Arabic
+  applyNumeralSystem();
 
   // Update language button text
   const langBtn = document.querySelector(".lang-text");
@@ -327,6 +384,45 @@ gsap.from(".scroll-indicator", {
   ease: "power2.out",
   delay: 1.5,
 });
+
+// Gallery Swiper Initialization
+const swiperCheck = document.querySelector(".vip-gallery-slider");
+if (swiperCheck) {
+  const swiper = new Swiper(".vip-gallery-slider", {
+    slidesPerView: 1,
+    spaceBetween: 20,
+    centeredSlides: true,
+    loop: true,
+    grabCursor: true,
+    pagination: {
+      el: ".swiper-pagination",
+      clickable: true,
+      dynamicBullets: true,
+    },
+    navigation: {
+      nextEl: ".swiper-button-next",
+      prevEl: ".swiper-button-prev",
+    },
+    breakpoints: {
+      640: {
+        slidesPerView: 2,
+        spaceBetween: 20,
+        centeredSlides: false,
+      },
+      768: {
+        slidesPerView: 2,
+        spaceBetween: 40,
+        centeredSlides: false,
+      },
+      1024: {
+        slidesPerView: 3,
+        spaceBetween: 40,
+        centeredSlides: false,
+      },
+    },
+  });
+}
+
 
 // Section Title Animations
 gsap.utils.toArray(".section-title").forEach((title) => {
@@ -518,12 +614,15 @@ gsap.utils.toArray(".stat-card").forEach((card, index) => {
     ease: "back.out(1.7)",
   });
 
-  // Animate numbers counting up
+  // Animate numbers counting up (skip for years and infinity)
   const numberElement = card.querySelector(".stat-number");
-  if (numberElement && numberElement.textContent !== "∞") {
-    const finalNumber = parseInt(numberElement.textContent.replace(/,/g, ""));
+  const rawValue = numberElement?.getAttribute("data-value") ?? numberElement?.textContent;
+  if (numberElement && rawValue !== "∞") {
+    const finalNumber = parseInt(String(rawValue).replace(/,/g, ""), 10);
+    const isYear = !Number.isNaN(finalNumber) && finalNumber >= 1000 && finalNumber <= 2100;
 
-    ScrollTrigger.create({
+    if (!isYear)
+      ScrollTrigger.create({
       trigger: card,
       start: "top 80%",
       onEnter: () => {
@@ -587,26 +686,6 @@ document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
     }
   });
 });
-
-// ============================================
-// WHATSAPP LINK HANDLER
-// ============================================
-
-// Placeholder for WhatsApp link - can be updated later
-const whatsappLink = document.getElementById("whatsappLink");
-if (whatsappLink) {
-  whatsappLink.addEventListener("click", (e) => {
-    // Check if link is still placeholder
-    if (whatsappLink.getAttribute("href") === "#") {
-      e.preventDefault();
-      alert(
-        currentLang === "ar"
-          ? "سيتم إضافة رابط المجموعة قريباً. يرجى التواصل عبر الهاتف في الوقت الحالي."
-          : "Group link will be added soon. Please contact via phone for now.",
-      );
-    }
-  });
-}
 
 // ============================================
 // CONSOLE MESSAGE
