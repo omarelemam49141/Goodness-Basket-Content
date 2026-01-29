@@ -1,0 +1,439 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="محتويات شنطة الخير - مبادرة خيرية لتوزيع سلال رمضان على المحتاجين. ساهم معنا في إدخال السرور على قلوب الأسر المحتاجة"
+    />
+    <meta
+      name="keywords"
+      content="رمضان, صدقة, خير, تبرع, سلال رمضان, محتويات شنطة الخير"
+    />
+    <title>محتويات شنطة الخير - حملة رمضان الخيرية</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@300;400;600;700;900&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!-- Language Switcher -->
+    <div class="language-switcher">
+      <button id="langToggle" class="lang-btn">
+        <span class="lang-icon">🌐</span>
+        <span class="lang-text">English</span>
+      </button>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+      <div class="hero-pattern"></div>
+      <div class="container">
+        <div class="hero-content">
+          <div class="moon-crescent">🌙</div>
+          <h1 class="hero-title" data-translate="hero.title">
+            محتويات شنطة الخير
+          </h1>
+          <p class="hero-subtitle" data-translate="hero.subtitle">
+            الجودة في الأساس - (مما تحبون)
+          </p>
+          <div class="hero-campaign">
+            <h2 class="campaign-goal" data-translate="hero.campaign">
+              حملة الخير: 200 ألف جنيه
+            </h2>
+          </div>
+          <div class="hero-cta">
+            <a href="#donate" class="btn btn-primary" data-translate="hero.cta"
+              >ساهم معنا الآن</a
+            >
+            <a
+              href="#about"
+              class="btn btn-secondary"
+              data-translate="hero.learn"
+              >اعرف المزيد</a
+            >
+          </div>
+        </div>
+      </div>
+      <div class="scroll-indicator">
+        <span data-translate="hero.scroll">مرر للأسفل</span>
+        <div class="scroll-arrow">↓</div>
+      </div>
+    </section>
+
+    <!-- About Initiative -->
+    <section class="about" id="about">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title" data-translate="about.title">
+            عن المبادرة
+          </h2>
+          <div class="title-divider"></div>
+        </div>
+        <div class="about-content">
+          <div class="about-text">
+            <p class="lead" data-translate="about.lead">
+              مبادرة "محتويات شنطة الخير" هي حملة خيرية لتوزيع سلال غذائية على
+              الأسر المحتاجة في شهر رمضان المبارك.
+            </p>
+            <p data-translate="about.description">
+              نسعى لجمع 200 ألف جنيه لتوفير سلال غذائية عالية الجودة تحتوي على
+              كل ما تحتاجه الأسرة خلال الشهر الكريم. كل سلة مُعدة بعناية لتشمل
+              منتجات عالية الجودة من أفضل العلامات التجارية.
+            </p>
+            <div class="quote-box">
+              <p class="quote-text" data-translate="about.quote">
+                "اكتب مما تحبون - الجودة في الأساس"
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Basket Details -->
+    <section class="basket-details" id="basket">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title" data-translate="basket.title">
+            محتويات السلة
+          </h2>
+          <div class="title-divider"></div>
+          <p class="section-subtitle" data-translate="basket.subtitle">
+            شنطة الخير - 700 جنيه
+          </p>
+        </div>
+
+        <div class="basket-grid">
+          <!-- Rice & Grains -->
+          <div class="basket-category">
+            <div class="category-icon">🌾</div>
+            <h3 class="category-title" data-translate="basket.rice.title">
+              الأرز والمكرونة
+            </h3>
+            <ul class="category-items">
+              <li data-translate="basket.rice.item1">2 كيلو أرز بلدي فاخر</li>
+              <li data-translate="basket.rice.item2">
+                2 كيلو مكرونة المطبخ (شركة الضحى)
+              </li>
+            </ul>
+          </div>
+
+          <!-- Legumes -->
+          <div class="basket-category">
+            <div class="category-icon">🫘</div>
+            <h3 class="category-title" data-translate="basket.legumes.title">
+              البقوليات (بلدي)
+            </h3>
+            <ul class="category-items">
+              <li data-translate="basket.legumes.item1">
+                1 كيلو عدس أصفر بلدي
+              </li>
+              <li data-translate="basket.legumes.item2">
+                ½ كيلو عدس بجبة بلدي
+              </li>
+              <li data-translate="basket.legumes.item3">½ كيلو فاصوليا بلدي</li>
+              <li data-translate="basket.legumes.item4">½ كيلو لوبيا بلدي</li>
+            </ul>
+          </div>
+
+          <!-- Oils & Fats -->
+          <div class="basket-category">
+            <div class="category-icon">🫗</div>
+            <h3 class="category-title" data-translate="basket.oils.title">
+              الزيوت والدهون
+            </h3>
+            <ul class="category-items">
+              <li data-translate="basket.oils.item1">1 لتر زيت ست البيت</li>
+              <li data-translate="basket.oils.item2">علبة سمنة قوت القلوب</li>
+            </ul>
+          </div>
+
+          <!-- Kitchen Essentials -->
+          <div class="basket-category">
+            <div class="category-icon">🍳</div>
+            <h3 class="category-title" data-translate="basket.essentials.title">
+              أساسيات المطبخ
+            </h3>
+            <ul class="category-items">
+              <li data-translate="basket.essentials.item1">
+                1 كيلو سكر النجار
+              </li>
+              <li data-translate="basket.essentials.item2">
+                برطمان صلصة العين مسبكة
+              </li>
+              <li data-translate="basket.essentials.item3">كيس ملح</li>
+              <li data-translate="basket.essentials.item4">
+                برطمان مربى ست البيت
+              </li>
+            </ul>
+          </div>
+
+          <!-- Ramadan Specials -->
+          <div class="basket-category">
+            <div class="category-icon">🌙</div>
+            <h3 class="category-title" data-translate="basket.ramadan.title">
+              ياميش رمضان
+            </h3>
+            <ul class="category-items">
+              <li data-translate="basket.ramadan.item1">1 كيلو بلح أسواني</li>
+              <li data-translate="basket.ramadan.item2">
+                ¼ كيلو زبيب مصري وسط
+              </li>
+              <li data-translate="basket.ramadan.item3">¼ كيلو جوز هند فاخر</li>
+              <li data-translate="basket.ramadan.item4">¼ كيلو شاي</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="basket-price-box">
+          <div class="price-label" data-translate="basket.total">الإجمالي:</div>
+          <div class="price-amount">
+            700 <span data-translate="basket.currency">جنيه</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Campaign Goal -->
+    <section class="campaign-goal" id="goal">
+      <div class="container">
+        <div class="goal-content">
+          <h2 class="goal-title" data-translate="goal.title">
+            بِسْمِ اللَّهِ نَبْدَأ
+          </h2>
+          <div class="goal-amount">
+            <span class="goal-number">200,000</span>
+            <span class="goal-currency" data-translate="goal.currency"
+              >جنيه</span
+            >
+          </div>
+          <p class="goal-description" data-translate="goal.description">
+            هدفنا جمع 200 ألف جنيه لتوفير سلال غذائية للأسر المحتاجة
+          </p>
+
+          <div class="packages">
+            <div class="package-card">
+              <div class="package-icon">📦</div>
+              <h3 class="package-name" data-translate="goal.package1.name">
+                شنطة الخير
+              </h3>
+              <div class="package-price">
+                700 <span data-translate="goal.currency">ج</span>
+              </div>
+            </div>
+            <div class="package-card">
+              <div class="package-icon">🎁</div>
+              <h3 class="package-name" data-translate="goal.package2.name">
+                ظرف نقدية
+              </h3>
+              <div class="package-price">
+                300 <span data-translate="goal.currency">ج</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="share-reward">
+            <p data-translate="goal.share">سهم دبل (1000 ج)</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Donation Methods -->
+    <section class="donate" id="donate">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title" data-translate="donate.title">
+            طرق التبرع
+          </h2>
+          <div class="title-divider"></div>
+          <p class="section-subtitle" data-translate="donate.subtitle">
+            شارك معنا في الأجر والثواب
+          </p>
+        </div>
+
+        <div class="donation-methods">
+          <!-- Phone -->
+          <div class="method-card">
+            <div class="method-icon">📱</div>
+            <h3 class="method-title" data-translate="donate.phone.title">
+              التواصل عبر الهاتف
+            </h3>
+            <a href="tel:+201026251907" class="method-link">+20 10 26251907</a>
+            <p
+              class="method-description"
+              data-translate="donate.phone.description"
+            >
+              اتصل بنا مباشرة للتبرع
+            </p>
+          </div>
+
+          <!-- InstaPay -->
+          <div class="method-card featured">
+            <div class="method-icon">💳</div>
+            <h3 class="method-title" data-translate="donate.instapay.title">
+              InstaPay
+            </h3>
+            <a
+              href="https://ipn.eg/S/abomassa4/instapay/3LUFe6"
+              target="_blank"
+              class="btn btn-primary"
+              data-translate="donate.instapay.button"
+            >
+              تبرع الآن عبر InstaPay
+            </a>
+            <p
+              class="method-description"
+              data-translate="donate.instapay.description"
+            >
+              تبرع بسهولة وأمان عبر InstaPay
+            </p>
+          </div>
+
+          <!-- WhatsApp -->
+          <div class="method-card">
+            <div class="method-icon">💬</div>
+            <h3 class="method-title" data-translate="donate.whatsapp.title">
+              مجموعة WhatsApp
+            </h3>
+            <a
+              href="#"
+              id="whatsappLink"
+              class="btn btn-secondary"
+              data-translate="donate.whatsapp.button"
+            >
+              انضم للمجموعة
+            </a>
+            <p
+              class="method-description"
+              data-translate="donate.whatsapp.description"
+            >
+              تابع آخر الأخبار وشارك التوابيع
+            </p>
+            <small class="method-note" data-translate="donate.whatsapp.note"
+              >سيتم إضافة رابط المجموعة قريباً</small
+            >
+          </div>
+        </div>
+
+        <div class="donate-cta">
+          <p class="cta-quote" data-translate="donate.cta.quote">
+            "يلا بينا نشارك الثواب!"
+          </p>
+          <p class="cta-text" data-translate="donate.cta.text">
+            للمشاركة تواصل معي لإضافتك لجروب التبرعات<br />
+            أسهل عشان تتابع محتويات الشنطة
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Impact Section -->
+    <section class="impact" id="impact">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title" data-translate="impact.title">
+            أثرنا المستمر
+          </h2>
+          <div class="title-divider"></div>
+        </div>
+
+        <div class="impact-stats">
+          <div class="stat-card">
+            <div class="stat-icon">👨‍👩‍👧‍👦</div>
+            <div class="stat-number">200+</div>
+            <div class="stat-label" data-translate="impact.families">
+              أسرة مستفيدة
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">📦</div>
+            <div class="stat-number">285</div>
+            <div class="stat-label" data-translate="impact.baskets">
+              سلة موزعة
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">❤️</div>
+            <div class="stat-number">∞</div>
+            <div class="stat-label" data-translate="impact.love">محبة وخير</div>
+          </div>
+        </div>
+
+        <div class="testimonial">
+          <p class="testimonial-text" data-translate="impact.testimonial">
+            "الجودة في الأساس - معنا نحبون. نحن نؤمن بأن العطاء يجب أن يكون
+            بأفضل جودة ممكنة لإدخال السرور الحقيقي على قلوب المحتاجين."
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-content">
+          <div class="footer-section">
+            <h3 class="footer-title" data-translate="footer.about">
+              محتويات شنطة الخير
+            </h3>
+            <p class="footer-text" data-translate="footer.description">
+              مبادرة خيرية لتوزيع سلال رمضان على الأسر المحتاجة
+            </p>
+          </div>
+
+          <div class="footer-section">
+            <h3 class="footer-title" data-translate="footer.contact">
+              تواصل معنا
+            </h3>
+            <ul class="footer-links">
+              <li>📱 <a href="tel:+201026251907">+20 10 26251907</a></li>
+              <li>
+                💳
+                <a
+                  href="https://ipn.eg/S/abomassa4/instapay/3LUFe6"
+                  target="_blank"
+                  >InstaPay</a
+                >
+              </li>
+            </ul>
+          </div>
+
+          <div class="footer-section">
+            <h3 class="footer-title" data-translate="footer.share">
+              شارك الخير
+            </h3>
+            <p class="footer-text" data-translate="footer.shareText">
+              شارك هذه المبادرة مع أصدقائك وعائلتك
+            </p>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <p data-translate="footer.copyright">
+            &copy; 2026 محتويات شنطة الخير. جميع الحقوق محفوظة.
+          </p>
+          <p class="footer-verse" data-translate="footer.verse">
+            "وَافْعَلُوا الْخَيْرَ لَعَلَّكُمْ تُفْلِحُونَ"
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- GSAP -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+    <!-- Custom Script -->
+    <script src="script.js"></script>
+  </body>
+</html>
