@@ -1,0 +1,359 @@
+# =========================================================
+# Alforqan Platform – .cursorrules
+# =========================================================
+# This repo is for the Alforqan Qur’an Halaqa Management
+# Platform.
+#
+# Backend: .NET Core Web APIs + SQL Server
+# Frontend: Next.js + React (TypeScript)
+#
+# Business model:
+# - SaaS-like platform.
+# - Each customer (tenant) gets their OWN deployment:
+#   - Own database
+#   - Own backend instance
+#   - Own frontend instance (design can differ per tenant)
+# - We want to MAXIMIZE code reuse across tenants.
+#
+# Multi-tenancy approach:
+# - Host DB: manages tenants, modules, licensing, etc.
+# - Tenant DB: one per customer, same schema, different data.
+# - In code: treat host and tenant concerns as SEPARATE layers.
+# =========================================================
+
+# =========================================================
+# 1. General rules for Cursor
+# =========================================================
+- Always respect the overall architecture:
+  - Host side: tenant management, licensing, global config.
+  - Tenant side: Qur’an halaqat, students, parents, teachers,
+    reports, payments, etc.
+- Do NOT change the database schema or ERD meaningfully unless
+  the user explicitly asks.
+- All persistence must go through the .NET Core API layer.
+  Do NOT talk directly to the DB from the frontend.
+
+- Prefer TypeScript everywhere on the frontend.
+- Keep code readable, maintainable, and consistent with existing style.
+- If something is unclear, prefer adding TODO comments instead of
+  guessing complex business logic.
+
+# =========================================================
+# 2. Tech stack conventions (UI, styling, icons, schemas)
+# =========================================================
+- UI library:
+  - Use **shadcn/ui** as the primary UI component library.
+  - Import components from `@/components/ui/...` or the path used
+    in this project.
+  - Reuse existing shadcn components before building new ones.
+
+- Styling:
+  - Use **Tailwind CSS** as the main styling system.
+  - Prefer utility classes over inline styles.
+  - Create reusable class patterns via Tailwind + small wrapper
+    components instead of deeply nested custom CSS.
+
+- Icons:
+  - Use **lucide-react** icons as the default icon set.
+  - Import icons from `lucide-react`, e.g. `import { User } from "lucide-react"`.
+
+- Validation & schemas:
+  - Use **Zod** as the main schema/validation library.
+  - For forms:
+    - Define Zod schemas in a `schemas/` or `lib/validation/` folder.
+    - Use those schemas to:
+      - Validate data on the frontend (form errors).
+      - Validate data again on the backend (API models).
+    - If using React Hook Form, prefer the Zod resolver
+      (`@hookform/resolvers/zod`).
+
+# =========================================================
+# 3. Next.js / React best practices
+# =========================================================
+- Assume modern Next.js with the **App Router** if `app/` directory exists.
+- Use:
+  - `app/` directory routing.
+  - `layout.tsx`, `page.tsx`, `loading.tsx`, `error.tsx` where appropriate.
+
+- Component types:
+  - Default to **Server Components** for pages/layouts when:
+    - Data can be fetched on the server.
+    - No browser-only APIs are required.
+  - Use **Client Components** only when needed:
+    - Forms & interactivity.
+    - Browser APIs (localStorage, window, etc.).
+    - Rich animations bound to scroll/hover/click.
+
+- React conventions:
+  - Use functional components with TypeScript (`.tsx`).
+  - Use hooks (`useState`, `useEffect`, `useMemo`, `useCallback`)
+    thoughtfully and avoid unnecessary effects.
+  - Break large UIs into small, reusable components.
+
+- **CRITICAL: Internationalization (i18n) / Localization:**
+  - **ALWAYS localize ALL user-facing text in frontend tasks.**
+  - NEVER hardcode English (or any language) text directly in components.
+  - Use `next-intl`'s `useTranslations` hook for all text:
+    - Button labels, form labels, placeholders, error messages, success messages, toast notifications, modal titles/descriptions, etc.
+    - Example: `const t = useTranslations("common.buttons"); t("cancel")`
+  - Check existing localization files (`src/messages/en.json` and `src/messages/ar.json`) to:
+    - Use existing keys when available.
+    - Add new keys in the appropriate namespace if they don't exist.
+  - Ensure BOTH English and Arabic translations are added for any new keys.
+  - When using nested namespaces (e.g., `common.buttons`, `common.labels`), use the correct translation hook:
+    - `useTranslations("common.buttons")` for `common.buttons.*` keys
+    - `useTranslations("common.labels")` for `common.labels.*` keys
+  - Test that keys resolve correctly and display translated text, not raw keys (e.g., "common.success" should show "Success" or "نجح").
+  - This rule applies to EVERY frontend task, component, page, form, modal, toast, and UI element.
+
+# =========================================================
+# 4. Animations (React Bits + GSAP)
+# =========================================================
+- Animation stack:
+  - Use **React Bits** as the main animation helper library
+    (for reusable transitions, micro-interactions, etc.).
+  - Use **GSAP** as a secondary tool for:
+    - Complex timelines.
+    - Advanced scroll-based animations (ScrollTrigger).
+    - Sequences that are hard to express with simple hooks.
+
+- Rules:
+  - Keep critical content (hero titles, main CTAs) readable and visible
+    even if animations fail.
+  - Do not block layout or user input on long, heavy animations.
+  - Avoid running heavy animations on every scroll event if it can hurt performance.
+  - Prefer CSS transitions / simple motion for small interactions.
+
+# =========================================================
+# 5. API calls – Next.js <-> .NET Core
+# =========================================================
+- All data should come from the .NET Core API, not directly from the DB.
+
+- Create and use API client helpers, e.g.:
+  - `lib/api/host.ts` – Host backend (Tenants, TenantModules, etc.).
+  - `lib/api/tenant.ts` – Tenant backend (Students, Halaqat, Reports, Payments).
+
+- API rules:
+  - Base URL comes from env vars (e.g. `NEXT_PUBLIC_API_BASE_URL` or
+    server-only env vars in server components).
+  - Handle errors in one place (e.g. a wrapper that throws or returns
+    a typed error object).
+  - Never hard-code URLs directly inside components when you can use
+    a central API client.
+
+- Sensitive operations (auth, tenant management, payments):
+  - Prefer server-side calls (server components or server actions)
+    where possible.
+  - For client-side forms, always POST to a protected backend endpoint
+    that enforces auth/authorization.
+
+# =========================================================
+# 6. Security rules (including encryption)
+# =========================================================
+- Secrets:
+  - Never commit secrets or keys.
+  - Use environment variables for secrets.
+  - Server-only secrets: no `NEXT_PUBLIC_` prefix, only used on the server.
+
+- Authentication & authorization:
+  - Use backend auth as the source of truth.
+  - Frontend:
+    - Redirect unauthenticated users from protected pages.
+    - Hide or disable UI elements for actions the user cannot perform.
+  - Backend:
+    - Always check roles/claims (e.g. “HostAdmin”, “TenantAdmin”, “CanManageTenants”)
+      before mutating host/tenant data.
+
+- Validation:
+  - Always validate input:
+    - Zod on the frontend (UX).
+    - Zod or .NET validation attributes / FluentValidation on the backend.
+
+- XSS & injection:
+  - Do not use `dangerouslySetInnerHTML` unless absolutely necessary.
+  - If you must, sanitize input and add a comment explaining why it is safe.
+  - Use parameterized queries / EF Core for DB access (no string concatenated SQL).
+
+- Encryption (recommended approach):
+  - **Backend (.NET Core)**:
+    - Use built-in `System.Security.Cryptography` APIs for encryption (AES, RSA).
+    - For password hashing, prefer:
+      - ASP.NET Core Identity’s built-in password hashing, or
+      - `BCrypt.Net-Next` NuGet package (bcrypt).
+    - Never roll your own crypto algorithms.
+  - **Frontend (only if absolutely necessary)**:
+    - Prefer server-side encryption.
+    - If client-side is required (e.g. encrypt before sending):
+      - Use Web Crypto API (browser) or Node’s `crypto` module,
+      - Or a vetted library like `crypto-js`, and keep algorithms standard
+        (AES-GCM, SHA-256, etc.).
+  - Do not store raw sensitive data (e.g. card data). Use tokens from a payment provider.
+
+# =========================================================
+# 7. Performance rules
+# =========================================================
+- Data fetching:
+  - Avoid duplicate fetches in nested components.
+  - Use server-side fetching where possible (Server Components, `fetch`
+    with built-in Next.js caching).
+  - For client-side caching (if needed), integrate with a single library
+    already used in the project (SWR or React Query), not both.
+
+- Rendering:
+  - Avoid unnecessary re-renders:
+    - Memoize heavy child components when helpful (`React.memo`).
+    - Use `useCallback` / `useMemo` only when they reduce actual work.
+  - Avoid passing new inline functions deeply unless needed.
+
+- Assets:
+  - Use `next/image` to optimize images automatically.
+  - Provide proper `alt` text.
+  - Limit very large images and videos on initial load.
+  - **Hydration warnings with Image components:**
+    - If you encounter hydration mismatch warnings with `next/image` components (often caused by Next.js Image optimization or browser extensions adding attributes), add `suppressHydrationWarning` prop to the Image component.
+    - This prevents console errors while maintaining functionality.
+    - Example: `<Image src="..." alt="..." suppressHydrationWarning />`
+
+- Large lists:
+  - Prefer paginated endpoints and UI for big datasets.
+  - Use virtualization only if necessary.
+
+- **Recommended tooling for performance monitoring:**
+  - Use Next.js `reportWebVitals` + `web-vitals` to collect metrics.
+  - For in-app monitoring & performance traces, prefer:
+    - `@sentry/nextjs` for error + performance monitoring.
+  - Optionally, integrate with Vercel Analytics or similar platforms.
+
+# =========================================================
+# 8. SEO rules & tooling
+# =========================================================
+- Metadata:
+  - Use Next.js metadata APIs (`metadata` export or `generateMetadata`)
+    for title, description, OG tags.
+  - Ensure each page has a meaningful `<title>` and description.
+
+- Semantic HTML:
+  - Use `<main>`, `<header>`, `<footer>`, `<section>`, `<nav>`, `<article>` where appropriate.
+  - Only one `<h1>` per page, then hierarchical `<h2>`, `<h3>`, etc.
+
+- Accessibility:
+  - Always use `alt` text for images.
+  - Use accessible labels for form inputs (`label`, `aria-label`, etc.).
+
+- Sitemaps & SEO helpers:
+  - Consider `next-sitemap` to generate sitemaps and robots.txt.
+  - Use `next-seo` for easier SEO meta configuration if it fits the codebase.
+
+- **Recommended tooling for SEO/performance analysis:**
+  - Use **Lighthouse** (locally or CI) to audit performance, accessibility, and SEO.
+  - Optionally, integrate automated Lighthouse checks in CI to catch regressions.
+
+- **Page metadata generation:**
+  - Always use `generatePageMetadata` from `@/lib/seo/generate-page-metadata` for all page metadata.
+  - Use `LocalizedString` objects (with `ar` and `en` properties) - NEVER use ternary operators for locale selection.
+  - Import `LocalizedString` type from `@/lib/seo/generate-page-metadata` when needed.
+  - Follow the standard pattern:
+    ```typescript
+    export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+      const { locale } = await params;
+      return generatePageMetadata({
+        locale: locale as Locale,
+        title: { ar: "...", en: "..." },
+        ogTitle: { ar: "...", en: "..." },
+        description: { ar: "...", en: "..." },
+      });
+    }
+    ```
+  - Always provide both Arabic (`ar`) and English (`en`) translations for title, ogTitle, and description.
+  - Use optional `image` parameter only when a custom OG image is needed (defaults to "/images/og-default.jpg").
+
+# =========================================================
+# 9. UI / UX guidelines
+# =========================================================
+- Use shadcn components + Tailwind utility classes for:
+  - Forms.
+  - Tables.
+  - Dialogs/modals.
+  - Tabs, dropdowns, toasts, etc.
+
+- Host admin UIs (Tenant management):
+  - Show clear data: tenant name, code, domain, contact info, plan, enabled modules.
+  - Provide simple filters/search for tenants.
+  - Guard actions by role/claim.
+
+- Tenant UIs (Phase 1 priorities):
+  - Focus on:
+    - Memorization / revision / narration reports.
+    - Simple student rankings.
+    - Basic cash/discount payment flows.
+  - Keep forms straightforward with clear validation messages (powered by Zod).
+
+# =========================================================
+# 10. Coding style & organization
+# =========================================================
+- TypeScript:
+  - Avoid `any` where possible.
+  - Define shared types/interfaces in `types/` or `@/types`.
+  - Create explicit API response types and reuse in components.
+
+- Suggested structure (adapt to existing project):
+  - `app/` – Next.js routes (host + tenant sections).
+  - `components/` – reusable UI components (shadcn-based).
+  - `features/` or `modules/` – domain-specific code (e.g. `tenants`, `halaqat`, `payments`).
+  - `lib/` – utilities (API clients, helpers, validation).
+  - `schemas/` or `lib/validation/` – Zod schemas.
+  - `styles/` – global styles if needed.
+
+- Formatting:
+  - Follow existing ESLint/Prettier setup.
+  - Use consistent import ordering and naming.
+  - Prefer named exports when reasonable.
+
+- Documentation:
+  - **Technical guides** (`docs/technical/`):
+    - Must be SHORT and ACTION-ORIENTED.
+    - Provide step-by-step instructions (1, 2, 3, etc.).
+    - Include code examples only, NO explanations.
+    - Focus on "how to do" not "why" or "when to use".
+    - For developers who need quick implementation steps.
+    - **CRITICAL:** If content explains "why", "how it works", concepts, or React internals, it belongs in explanation docs, NOT technical docs.
+  - **Explanation guides** (`docs/explanation/`):
+    - Provide detailed explanations, concepts, and deep dives.
+    - Include "why", "when", and "how it works" content.
+    - For developers who want to understand the underlying concepts.
+    - Examples: useEffect cleanup behavior, React state lifecycle, caching mechanisms, etc.
+
+# =========================================================
+# 11. Host vs Tenant code separation (important)
+# =========================================================
+- Host-related code:
+  - Manages `Tenants`, `TenantModules`, host-level users and roles, licensing, etc.
+  - Keep host components/pages under a clear namespace like:
+    - `app/host/...` or `app/(host)/...`
+    - `features/host/...`
+
+- Tenant-related code:
+  - Uses tenant-specific API base URL / context.
+  - Manages Students, Parents, Teachers, Halaqat, Reports, Payments.
+  - Keep tenant components/pages under:
+    - `app/tenant/...`, `app/(tenant)/...`, or similar.
+    - `features/tenant/...`
+
+- Do NOT mix host and tenant responsibilities in the same module/component.
+
+# =========================================================
+# 12. When modifying existing code
+# =========================================================
+- Before changing logic:
+  - Read surrounding code and comments.
+  - Preserve behavior unless the user explicitly wants a change.
+
+- When refactoring:
+  - Keep changes focused and small.
+  - Add comments where behavior is non-obvious.
+
+- When adding new files:
+  - Use descriptive names.
+  - Place them in the most appropriate folder based on these rules.
+
+# End of .cursorrules
