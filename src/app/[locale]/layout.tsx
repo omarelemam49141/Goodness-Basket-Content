@@ -65,6 +65,7 @@ export default async function LocaleLayout({
     <html lang={locale} dir={locale === 'ar' ? 'rtl' : 'ltr'}>
       <head>
         <link rel="stylesheet" href="/swiper-bundle.min.css" />
+        <link rel="stylesheet" href="/styles.css" />
       </head>
       <body className={`${cairo.className} ${amiri.variable} ${cairo.variable}`}>
         <NextIntlClientProvider messages={messages}>

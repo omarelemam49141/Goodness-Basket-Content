@@ -1,107 +1,111 @@
 {
   "common": {
-    "buttons": { "cancel": "Cancel", "submit": "Submit", "save": "Save" }
+    "buttons": {
+      "cancel": "Cancel",
+      "submit": "Submit",
+      "save": "Save"
+    }
   },
   "hero": {
     "title": "Goodness Basket Contents",
-    "subtitle": "Quality at the core — (from what you love)",
+    "subtitle": "Quality First - (With Us, We Love)",
     "campaign": "Goodness Campaign: 200,000 EGP",
-    "cta": "Donate now",
-    "learn": "Learn more",
-    "scroll": "Scroll down"
+    "cta": "Contribute Now",
+    "learn": "Learn More",
+    "scroll": "Scroll Down"
   },
   "about": {
-    "title": "About the initiative",
-    "lead": "\"Goodness Basket Contents\" is a charity campaign to distribute food baskets to families in need during Ramadan.",
-    "description": "We aim to raise 200,000 EGP to provide high-quality food baskets containing everything a family needs for the holy month. Each basket is carefully prepared with quality products from trusted brands.",
-    "quote": "\"From what you love — quality at the core\""
+    "title": "About the Initiative",
+    "lead": "The \"Goodness Basket Contents\" initiative is a charitable campaign to distribute food baskets to needy families during the holy month of Ramadan.",
+    "description": "We aim to raise 200,000 EGP to provide high-quality food baskets containing everything a family needs during the blessed month. Each basket is carefully prepared to include high-quality products from the best brands.",
+    "quote": "\"Give from what you love - Quality First\""
   },
   "basket": {
-    "title": "Basket contents",
-    "subtitle": "Goodness basket — 700 EGP",
+    "title": "Basket Contents",
+    "subtitle": "Goodness Basket - 700 EGP",
     "rice": {
-      "title": "Rice & pasta",
-      "item1": "2 kg premium local rice",
-      "item2": "2 kg Al Doha kitchen pasta"
+      "title": "Rice & Pasta",
+      "item1": "2 kg Premium Local Rice",
+      "item2": "2 kg Al-Matbakh Pasta (Al-Doha Company)"
     },
     "legumes": {
-      "title": "Legumes (local)",
-      "item1": "1 kg local yellow lentils",
-      "item2": "½ kg local brown lentils",
-      "item3": "½ kg local beans",
-      "item4": "½ kg local black-eyed peas"
+      "title": "Legumes (Local)",
+      "item1": "1 kg Local Yellow Lentils",
+      "item2": "½ kg Local Brown Lentils",
+      "item3": "½ kg Local Beans",
+      "item4": "½ kg Local Black-eyed Peas"
     },
     "oils": {
-      "title": "Oils & fats",
-      "item1": "1 L Sit El Beit oil",
-      "item2": "Qot El Qoloob ghee"
+      "title": "Oils & Fats",
+      "item1": "1 liter Sit El-Beit Oil",
+      "item2": "Qut Al-Quloub Ghee Can"
     },
     "essentials": {
-      "title": "Kitchen essentials",
-      "item1": "1 kg sugar",
-      "item2": "Ain tomato sauce jar",
-      "item3": "Salt pack",
-      "item4": "Sit El Beit jam jar"
+      "title": "Kitchen Essentials",
+      "item1": "1 kg Al-Najjar Sugar",
+      "item2": "Al-Ain Tomato Sauce Jar",
+      "item3": "Salt Bag",
+      "item4": "Sit El-Beit Jam Jar"
     },
     "ramadan": {
-      "title": "Ramadan specials",
-      "item1": "1 kg Aswan dates",
-      "item2": "¼ kg Egyptian raisins",
-      "item3": "¼ kg premium coconut",
-      "item4": "¼ kg tea"
+      "title": "Ramadan Specials",
+      "item1": "1 kg Aswan Dates",
+      "item2": "¼ kg Medium Egyptian Raisins",
+      "item3": "¼ kg Premium Coconut",
+      "item4": "¼ kg Tea"
     },
     "total": "Total:",
     "currency": "EGP"
   },
   "gallery": {
-    "title": "Partners in good",
-    "subtitle": "Heroes of packing and distribution"
+    "title": "Partners in Goodness",
+    "subtitle": "Preparation & Packing Heroes"
   },
   "goal": {
-    "title": "In the name of Allah we begin",
+    "title": "In the Name of Allah, We Begin",
+    "description": "Our goal is to raise 200,000 EGP to provide food baskets for needy families",
     "currency": "EGP",
-    "description": "Our goal is to raise 200,000 EGP to provide food baskets for families in need",
-    "package1": { "name": "Goodness basket" },
-    "package2": { "name": "Cash envelope" },
-    "share": "Double share (1000 EGP)"
+    "package1": { "name": "Goodness Basket" },
+    "package2": { "name": "Cash Envelope" },
+    "share": "Double Share (1000 EGP)"
   },
   "donate": {
-    "title": "Ways to donate",
-    "subtitle": "Share in the reward with us",
+    "title": "Donation Methods",
+    "subtitle": "Share the Reward with Us",
     "phone": {
-      "title": "Contact by phone",
+      "title": "Contact via Phone",
       "description": "Call us directly to donate"
     },
     "instapay": {
       "title": "InstaPay",
-      "button": "Donate via InstaPay",
+      "button": "Donate Now via InstaPay",
       "description": "Donate easily and securely via InstaPay"
     },
     "whatsapp": {
-      "title": "WhatsApp group",
-      "button": "Join the group",
-      "description": "Follow updates and share in the cause"
+      "title": "WhatsApp Group",
+      "button": "Join the Group",
+      "description": "Follow the latest news and share updates"
     },
     "cta": {
-      "quote": "\"Let’s share the reward!\"",
-      "text": "To join, contact me to be added to the donations group — the easiest way to follow basket contents and updates."
+      "quote": "\"Let's Share the Reward!\"",
+      "text": "To participate, contact me to add you to the donations group<br />Easier to follow basket contents"
     }
   },
   "impact": {
-    "title": "Our ongoing impact",
-    "year2023": "100 baskets + 100 envelopes",
-    "year2024": "120 baskets + 120 envelopes",
-    "year2025": "160 baskets + 160 envelopes",
-    "love": "Love and good",
-    "testimonial": "\"Quality at the core — with us, people are loved. We believe giving should be of the best quality to bring real joy to those in need.\""
+    "title": "Our Ongoing Impact",
+    "year2023": "100 bags + 100 envelopes",
+    "year2024": "120 bags + 120 envelopes",
+    "year2025": "160 bags + 160 envelopes",
+    "love": "Love & Goodness",
+    "testimonial": "\"Quality First - With Us, We Love. We believe that giving should be of the best quality possible to bring true joy to the hearts of those in need.\""
   },
   "footer": {
     "about": "Goodness Basket Contents",
-    "description": "A charity initiative to distribute Ramadan baskets to families in need",
-    "contact": "Contact us",
-    "share": "Share the good",
-    "shareText": "Share this initiative with friends and family",
+    "description": "A charitable initiative to distribute Ramadan baskets to needy families",
+    "contact": "Contact Us",
+    "share": "Share the Goodness",
+    "shareText": "Share this initiative with your friends and family",
     "copyright": "© 2026 Goodness Basket Contents. All rights reserved.",
-    "verse": "\"And do good that you may succeed.\""
+    "verse": "\"And do good; indeed, Allah loves the doers of good\""
   }
 }
